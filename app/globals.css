@@ -1,0 +1,397 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Extra breakpoint for large displays (1920px). */
+  --breakpoint-3xl: 120rem;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.54 0.24 276);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.6 0.2 276);
+  --success: oklch(0.6 0.15 155);
+  --warning: oklch(0.75 0.16 75);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* Theme extras (overridden per theme by the stylesheet from lib/themes.ts). */
+  --brand-hue: 276;
+  --primary-on-dark: oklch(0.78 0.12 276);
+  --bg-glow-1: oklch(0.85 0.12 276 / 0.55);
+  --bg-glow-2: oklch(0.88 0.1 330 / 0.45);
+  --bg-glow-3: oklch(0.9 0.09 200 / 0.45);
+  --bg-base: oklch(0.975 0.008 276);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.68 0.2 276);
+  --primary-foreground: oklch(0.99 0 0);
+  --success: oklch(0.7 0.15 155);
+  --warning: oklch(0.8 0.15 75);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Glassmorphism                                                       */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  body {
+    /* Glow colours come from the active theme (lib/themes.ts). */
+    background:
+      radial-gradient(60rem 40rem at -10% -10%, var(--bg-glow-1), transparent 60%),
+      radial-gradient(50rem 35rem at 110% 0%, var(--bg-glow-2), transparent 60%),
+      radial-gradient(45rem 35rem at 50% 110%, var(--bg-glow-3), transparent 60%),
+      var(--bg-base);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background:
+      radial-gradient(60rem 40rem at -10% -10%, oklch(0.35 0.12 276 / 0.6), transparent 60%),
+      radial-gradient(50rem 35rem at 110% 0%, oklch(0.32 0.1 330 / 0.45), transparent 60%),
+      oklch(0.16 0.01 276);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout container                                                    */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Side margin: never below 16px, grows with the viewport, capped at 50px. */
+  --container-gutter: clamp(16px, 4vw, 50px);
+}
+
+/*
+ * Full-width page container with a left/right margin of 16px on phones,
+ * growing to 50px on large displays (content uses the rest of the screen).
+ * The gutter also respects device safe areas (notches, rounded corners),
+ * so content never touches the screen edge in any orientation.
+ */
+@utility site-container {
+  width: 100%;
+  padding-left: max(var(--container-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--container-gutter), env(safe-area-inset-right));
+}
+
+/* Lets a child (e.g. a horizontal scroller) run edge-to-edge inside site-container. */
+@utility container-bleed {
+  margin-left: calc(-1 * max(var(--container-gutter), env(safe-area-inset-left)));
+  margin-right: calc(-1 * max(var(--container-gutter), env(safe-area-inset-right)));
+  padding-left: max(var(--container-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--container-gutter), env(safe-area-inset-right));
+}
+
+/* ------------------------------------------------------------------ */
+/* Admin panel theme                                                   */
+/* ------------------------------------------------------------------ */
+/* The admin uses a conventional, solid look: inside .admin-theme the glass
+   and surface utilities become plain white cards with a hairline border. */
+.admin-theme .glass,
+.admin-theme .surface {
+  background-color: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--color-zinc-200);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+.admin-theme .lift:hover {
+  transform: none;
+}
+/* Dialogs/menus render in a portal outside .admin-theme; match them while the admin shell is on screen. */
+body:has(.admin-theme) .glass-strong {
+  background-color: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--color-zinc-200);
+  box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.18);
+}
+
+/* Frosted panel for nav, filters, drawers. Blur is used sparingly. */
+@utility glass {
+  background-color: oklch(1 0 0 / 0.62);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid oklch(1 0 0 / 0.7);
+  box-shadow: 0 8px 32px -12px oklch(0.3 0.08 var(--brand-hue) / 0.18);
+  :where(.dark) & {
+    background-color: oklch(0.22 0.01 var(--brand-hue) / 0.6);
+    border-color: oklch(1 0 0 / 0.1);
+  }
+}
+
+/* Overlays (drawers, modals, menus) sit on busy content, so they are nearly opaque. */
+@utility glass-strong {
+  background-color: oklch(0.99 0.004 var(--brand-hue) / 0.94);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid oklch(1 0 0 / 0.8);
+  box-shadow: 0 24px 64px -16px oklch(0.3 0.08 var(--brand-hue) / 0.35);
+  :where(.dark) & {
+    background-color: oklch(0.2 0.01 var(--brand-hue) / 0.95);
+    border-color: oklch(1 0 0 / 0.1);
+  }
+}
+
+/* Near-white surface for product cards & content (no blur: keeps text crisp). */
+@utility surface {
+  background-color: oklch(1 0 0 / 0.9);
+  border: 1px solid oklch(0.92 0.01 var(--brand-hue));
+  box-shadow: 0 1px 2px oklch(0.3 0.05 var(--brand-hue) / 0.06), 0 8px 24px -16px oklch(0.3 0.08 var(--brand-hue) / 0.2);
+  :where(.dark) & {
+    background-color: oklch(0.21 0.01 var(--brand-hue) / 0.92);
+    border-color: oklch(1 0 0 / 0.08);
+  }
+}
+
+/* Subtle hover lift for interactive cards. */
+@utility lift {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px oklch(0.3 0.05 var(--brand-hue) / 0.06), 0 16px 32px -16px oklch(0.3 0.1 var(--brand-hue) / 0.3);
+  }
+}
+
+@keyframes cart-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.animate-cart-bump {
+  animation: cart-bump 400ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Admin panel on phones & tablets                                     */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  /* Grid items default to min-width:auto, so one wide child (a table, a long
+     email) stretches the whole page and phones zoom out. Let them shrink. */
+  body:has(.admin-theme) .grid > * {
+    min-width: 0;
+  }
+  /* Contains absolutely positioned sr-only text, which would otherwise escape the
+     scroll area and widen the whole page. */
+  body:has(.admin-theme) .overflow-x-auto {
+    position: relative;
+  }
+}
+
+@media (max-width: 47.98rem) {
+  body:has(.admin-theme) {
+    /* Long emails and order numbers wrap instead of widening the page. */
+    overflow-wrap: anywhere;
+  }
+  /* iOS zooms the page when focusing a field under 16px. */
+  body:has(.admin-theme) :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea) {
+    font-size: 16px;
+  }
+}
+
+/* Touch-sized controls wherever the layout is the phone/tablet one, or the device is touch. */
+@media (max-width: 63.98rem), (pointer: coarse) {
+  body:has(.admin-theme) .ui-btn {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
+  body:has(.admin-theme) :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select) {
+    min-height: 2.5rem;
+  }
+}
+
+/*
+ * Responsive data table: a normal table once it fits (xl, with the sidebar);
+ * below that each row becomes a card. Cells with data-label show "Label … value"; cells without one (the
+ * row's title, its actions) span the full width. Two columns from sm.
+ */
+@media (max-width: 79.98rem) {
+  .stack-table,
+  .stack-table > tbody,
+  .stack-table > tbody > tr,
+  .stack-table > tbody > tr > td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+  .stack-table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .stack-table > tbody > tr {
+    padding: 0.75rem 1rem;
+  }
+  .stack-table > tbody > tr > td {
+    padding: 0.3125rem 0;
+    text-align: left;
+    white-space: normal;
+    overflow: visible;
+  }
+  .stack-table > tbody > tr > td[data-label] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: right;
+  }
+  .stack-table > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    max-width: 45%;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-zinc-500);
+    text-align: left;
+  }
+}
+@media (min-width: 40rem) and (max-width: 79.98rem) {
+  .stack-table > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+  .stack-table > tbody > tr > td:not([data-label]) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Room for the product page's fixed purchase bar, so it never covers the footer. */
+@media (max-width: 63.98rem) {
+  body:has([data-sticky-buy]) {
+    padding-bottom: 4.75rem;
+  }
+}
